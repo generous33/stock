@@ -230,11 +230,133 @@
 
     <!-- 3. 每週股權增加排行 -->
     <section id="tab-ranking" class="tab-panel hidden space-y-4">
+      <!-- 進階股權篩選面板 (依需求加入完整條件與 500/1000/5000/30000 股價級距) -->
+      <div class="bg-[#131722] border border-[#2a2e39] rounded-xl p-4 space-y-3">
+        <!-- 頂部：大股東持股統計 (>400張 / >1000張) -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#2a2e39]">
+          <div class="flex items-center gap-1.5">
+            <button data-rank-mode="400" class="rank-mode-btn px-3 sm:px-4 py-1.5 rounded-t-lg text-xs sm:text-sm font-bold border border-amber-500/50 bg-amber-500/20 text-amber-400">
+              大股東持股統計 (&gt;400張)
+            </button>
+            <button data-rank-mode="1000" class="rank-mode-btn px-3 sm:px-4 py-1.5 rounded-t-lg text-xs sm:text-sm font-bold border border-[#2a2e39] bg-[#0b0e14] text-slate-400 hover:text-white">
+              大股東持股統計 (&gt;1000張)
+            </button>
+          </div>
+          <span class="text-[11px] text-slate-400">設定條件後點擊「查詢」或即時自動篩選</span>
+        </div>
+
+        <!-- 條件列容器 -->
+        <div class="space-y-2 text-xs">
+          <!-- 連續成長？ -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="w-28 sm:w-32 shrink-0 text-slate-300 font-medium bg-[#0f131d] px-2.5 py-1.5 rounded border border-[#2a2e39]">連續成長？</span>
+            <div class="flex flex-wrap gap-1" data-filter-group="consecutive">
+              <button data-val="yes" class="f-btn px-3 py-1 rounded border border-amber-500/50 bg-amber-500/20 text-amber-400 font-semibold">是</button>
+              <button data-val="no" class="f-btn px-3 py-1 rounded border border-[#2a2e39] bg-[#0b0e14] text-slate-300 hover:border-slate-500">否</button>
+            </div>
+          </div>
+
+          <!-- 成長週數 ≧ -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="w-28 sm:w-32 shrink-0 text-slate-300 font-medium bg-[#0f131d] px-2.5 py-1.5 rounded border border-[#2a2e39]">成長週數 ≧</span>
+            <div class="flex flex-wrap gap-1" data-filter-group="growthWeeks">
+              <button data-val="0" class="f-btn px-2.5 py-1 rounded border border-[#2a2e39] bg-[#0b0e14] text-slate-300 hover:border-slate-500">0</button>
+              <button data-val="1" class="f-btn px-2.5 py-1 rounded border border-amber-500/50 bg-amber-500/20 text-amber-400 font-semibold">1 週</button>
+              <button data-val="2" class="f-btn px-2.5 py-1 rounded border border-[#2a2e39] bg-[#0b0e14] text-slate-300 hover:border-slate-500">2</button>
+              <button data-val="3" class="f-btn px-2.5 py-1 rounded border border-[#2a2e39] bg-[#0b0e14] text-slate-300 hover:border-slate-500">3</button>
+              <button data-val="4" class="f-btn px-2.5 py-1 rounded border border-[#2a2e39] bg-[#0b0e14] text-slate-300 hover:border-slate-500">4</button>
+              <button data-val="5" class="f-btn px-2.5 py-1 rounded border border-[#2a2e39] bg-[#0b0e14] text-slate-300 hover:border-slate-500">5</button>
+              <button data-val="6" class="f-btn px-2.5 py-1 rounded border border-[#2a2e39] bg-[#0b0e14] text-slate-300 hover:border-slate-500">6</button>
+              <button data-val="7" class="f-btn px-2.5 py-1 rounded border border-[#2a2e39] bg-[#0b0e14] text-slate-300 hover:border-slate-500">7</button>
+              <button data-val="8" class="f-btn px-2.5 py-1 rounded border border-[#2a2e39] bg-[#0b0e14] text-slate-300 hover:border-slate-500">8</button>
+              <button data-val="9" class="f-btn px-2.5 py-1 rounded border border-[#2a2e39] bg-[#0b0e14] text-slate-300 hover:border-slate-500">9</button>
+              <button data-val="10" class="f-btn px-2.5 py-1 rounded border border-[#2a2e39] bg-[#0b0e14] text-slate-300 hover:border-slate-500">10</button>
+              <button data-val="11" class="f-btn px-2.5 py-1 rounded border border-[#2a2e39] bg-[#0b0e14] text-slate-300 hover:border-slate-500">11</button>
+              <button data-val="12" class="f-btn px-2.5 py-1 rounded border border-[#2a2e39] bg-[#0b0e14] text-slate-300 hover:border-slate-500">12</button>
+            </div>
+          </div>
+
+          <!-- 與本週比較差異 -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="w-28 sm:w-32 shrink-0 text-slate-300 font-medium bg-[#0f131d] px-2.5 py-1.5 rounded border border-[#2a2e39]">與本週比較差異</span>
+            <div class="flex flex-wrap gap-1" data-filter-group="compareWeek">
+              <button data-val="1" class="f-btn px-2.5 py-1 rounded border border-amber-500/50 bg-amber-500/20 text-amber-400 font-semibold">前 1 週</button>
+              <button data-val="2" class="f-btn px-2.5 py-1 rounded border border-[#2a2e39] bg-[#0b0e14] text-slate-300 hover:border-slate-500">2</button>
+              <button data-val="3" class="f-btn px-2.5 py-1 rounded border border-[#2a2e39] bg-[#0b0e14] text-slate-300 hover:border-slate-500">3</button>
+              <button data-val="4" class="f-btn px-2.5 py-1 rounded border border-[#2a2e39] bg-[#0b0e14] text-slate-300 hover:border-slate-500">4</button>
+              <button data-val="5" class="f-btn px-2.5 py-1 rounded border border-[#2a2e39] bg-[#0b0e14] text-slate-300 hover:border-slate-500">5</button>
+              <button data-val="6" class="f-btn px-2.5 py-1 rounded border border-[#2a2e39] bg-[#0b0e14] text-slate-300 hover:border-slate-500">6</button>
+              <button data-val="7" class="f-btn px-2.5 py-1 rounded border border-[#2a2e39] bg-[#0b0e14] text-slate-300 hover:border-slate-500">7</button>
+              <button data-val="8" class="f-btn px-2.5 py-1 rounded border border-[#2a2e39] bg-[#0b0e14] text-slate-300 hover:border-slate-500">8</button>
+              <button data-val="9" class="f-btn px-2.5 py-1 rounded border border-[#2a2e39] bg-[#0b0e14] text-slate-300 hover:border-slate-500">9</button>
+              <button data-val="10" class="f-btn px-2.5 py-1 rounded border border-[#2a2e39] bg-[#0b0e14] text-slate-300 hover:border-slate-500">10</button>
+              <button data-val="11" class="f-btn px-2.5 py-1 rounded border border-[#2a2e39] bg-[#0b0e14] text-slate-300 hover:border-slate-500">11</button>
+            </div>
+          </div>
+
+          <!-- 成長率差異 -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="w-28 sm:w-32 shrink-0 text-slate-300 font-medium bg-[#0f131d] px-2.5 py-1.5 rounded border border-[#2a2e39]">成長率差異</span>
+            <div class="flex flex-wrap gap-1" data-filter-group="growthRate">
+              <button data-val="all" class="f-btn px-2.5 py-1 rounded border border-[#2a2e39] bg-[#0b0e14] text-slate-300 hover:border-slate-500">不統計</button>
+              <button data-val="-3" class="f-btn px-2.5 py-1 rounded border border-[#2a2e39] bg-[#0b0e14] text-slate-300 hover:border-slate-500">≦-3</button>
+              <button data-val="-2" class="f-btn px-2.5 py-1 rounded border border-[#2a2e39] bg-[#0b0e14] text-slate-300 hover:border-slate-500">≦-2</button>
+              <button data-val="-1" class="f-btn px-2.5 py-1 rounded border border-[#2a2e39] bg-[#0b0e14] text-slate-300 hover:border-slate-500">≦-1</button>
+              <button data-val="-0.01" class="f-btn px-2.5 py-1 rounded border border-[#2a2e39] bg-[#0b0e14] text-slate-300 hover:border-slate-500">≦-0.01</button>
+              <button data-val="0" class="f-btn px-2.5 py-1 rounded border border-[#2a2e39] bg-[#0b0e14] text-slate-300 hover:border-slate-500">≧0</button>
+              <button data-val="0.1" class="f-btn px-2.5 py-1 rounded border border-amber-500/50 bg-amber-500/20 text-amber-400 font-semibold">≧0.1%</button>
+              <button data-val="1" class="f-btn px-2.5 py-1 rounded border border-[#2a2e39] bg-[#0b0e14] text-slate-300 hover:border-slate-500">≧1</button>
+              <button data-val="2" class="f-btn px-2.5 py-1 rounded border border-[#2a2e39] bg-[#0b0e14] text-slate-300 hover:border-slate-500">≧2</button>
+              <button data-val="3" class="f-btn px-2.5 py-1 rounded border border-[#2a2e39] bg-[#0b0e14] text-slate-300 hover:border-slate-500">≧3</button>
+            </div>
+          </div>
+
+          <!-- 目前股價 ≦ (依需求改為 500、1000、5000、30000) -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="w-28 sm:w-32 shrink-0 text-slate-300 font-medium bg-[#0f131d] px-2.5 py-1.5 rounded border border-[#2a2e39]">目前股價 ≦</span>
+            <div class="flex flex-wrap gap-1" data-filter-group="maxPrice">
+              <button data-val="500" class="f-btn px-3 py-1 rounded border border-[#2a2e39] bg-[#0b0e14] text-slate-300 hover:border-slate-500">500 元</button>
+              <button data-val="1000" class="f-btn px-3 py-1 rounded border border-[#2a2e39] bg-[#0b0e14] text-slate-300 hover:border-slate-500">1000 元</button>
+              <button data-val="5000" class="f-btn px-3 py-1 rounded border border-[#2a2e39] bg-[#0b0e14] text-slate-300 hover:border-slate-500">5000 元</button>
+              <button data-val="30000" class="f-btn px-3 py-1 rounded border border-amber-500/50 bg-amber-500/20 text-amber-400 font-semibold">30000 元</button>
+            </div>
+          </div>
+
+          <!-- 市值排名 -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="w-28 sm:w-32 shrink-0 text-slate-300 font-medium bg-[#0f131d] px-2.5 py-1.5 rounded border border-[#2a2e39]">市值排名</span>
+            <div class="flex flex-wrap gap-1" data-filter-group="mcap">
+              <button data-val="1-3000" class="f-btn px-2.5 py-1 rounded border border-amber-500/50 bg-amber-500/20 text-amber-400 font-semibold">1-3000</button>
+              <button data-val="1-400" class="f-btn px-2.5 py-1 rounded border border-[#2a2e39] bg-[#0b0e14] text-slate-300 hover:border-slate-500">1-400</button>
+              <button data-val="401-700" class="f-btn px-2.5 py-1 rounded border border-[#2a2e39] bg-[#0b0e14] text-slate-300 hover:border-slate-500">401-700</button>
+              <button data-val="701-1000" class="f-btn px-2.5 py-1 rounded border border-[#2a2e39] bg-[#0b0e14] text-slate-300 hover:border-slate-500">701-1000</button>
+              <button data-val="1001-1400" class="f-btn px-2.5 py-1 rounded border border-[#2a2e39] bg-[#0b0e14] text-slate-300 hover:border-slate-500">1001-1400</button>
+              <button data-val="1401-3000" class="f-btn px-2.5 py-1 rounded border border-[#2a2e39] bg-[#0b0e14] text-slate-300 hover:border-slate-500">1401-3000</button>
+            </div>
+          </div>
+
+          <!-- 大股東持股顯示方式 + 查詢按鈕 -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="w-28 sm:w-32 shrink-0 text-slate-300 font-medium bg-[#0f131d] px-2.5 py-1.5 rounded border border-[#2a2e39]">大股東持股顯示</span>
+              <div class="flex flex-wrap gap-1" data-filter-group="displayMode">
+                <button data-val="both" class="f-btn px-2.5 py-1 rounded border border-amber-500/50 bg-amber-500/20 text-amber-400 font-semibold">總持股+增減百分比</button>
+                <button data-val="total" class="f-btn px-2.5 py-1 rounded border border-[#2a2e39] bg-[#0b0e14] text-slate-300 hover:border-slate-500">總持股百分比</button>
+                <button data-val="diff" class="f-btn px-2.5 py-1 rounded border border-[#2a2e39] bg-[#0b0e14] text-slate-300 hover:border-slate-500">增減百分比</button>
+              </div>
+            </div>
+            <button id="rankQueryBtn" class="px-5 py-1.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs sm:text-sm rounded-lg shadow transition flex items-center gap-1.5">
+              <span>🔍</span> 查 詢
+            </button>
+          </div>
+        </div>
+      </div>
+
       <div class="bg-[#131722] border border-[#2a2e39] rounded-xl overflow-hidden">
         <div class="px-4 py-3 border-b border-[#2a2e39] flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-base font-bold text-white">每週大戶股權增加排行（依官方 TDCC 週差比對）</h2>
-            <p class="text-xs text-slate-400">可切換排序欄位與關鍵字搜尋</p>
+            <p id="rankResultCount" class="text-xs text-slate-400">可切換上方篩選條件與下方關鍵字搜尋</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <input id="rankSearch" type="text" placeholder="搜尋代號或名稱..." class="bg-[#0b0e14] border border-[#2a2e39] rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-amber-500">
@@ -367,197 +489,27 @@ print("官方資料已全數更新完成！")</pre>
     };
 
     let RANKING_DATA = [
-      { code: '3653', name: '健策', close: 4925.00, pct400: 68.95, diff400: 0.19, pct1000: 59.91, diff1000: 0.01, holders: 41214, diffHolders: 1010 },
-      { code: '2330', name: '台積電', close: 1520.00, pct400: 89.89, diff400: 0.27, pct1000: 87.92, diff1000: 0.28, holders: 1425100, diffHolders: -13100 },
-      { code: '2382', name: '廣達', close: 382.50, pct400: 76.42, diff400: 1.84, pct1000: 71.15, diff1000: 1.62, holders: 215420, diffHolders: -4820 },
-      { code: '3017', name: '奇鋐', close: 845.00, pct400: 61.20, diff400: 1.45, pct1000: 52.80, diff1000: 1.12, holders: 62140, diffHolders: -1950 },
-      { code: '2454', name: '聯發科', close: 1680.00, pct400: 79.10, diff400: 0.92, pct1000: 74.30, diff1000: 0.85, holders: 189320, diffHolders: -2310 },
-      { code: '3231', name: '緯創', close: 142.00, pct400: 58.35, diff400: 0.78, pct1000: 51.90, diff1000: 0.64, holders: 348210, diffHolders: -5430 },
-      { code: '6669', name: '緯穎', close: 2890.00, pct400: 81.20, diff400: -0.42, pct1000: 77.50, diff1000: -0.35, holders: 28410, diffHolders: 420 },
-      { code: '2317', name: '鴻海', close: 238.50, pct400: 72.60, diff400: 0.55, pct1000: 68.40, diff1000: 0.49, holders: 985200, diffHolders: -8120 },
+      { code: '3653', name: '健策', close: 4925.00, pct400: 68.95, diff400: 0.19, pct1000: 59.91, diff1000: 0.01, holders: 41214, diffHolders: 1010, growthWeeks: 2, mcapRank: 68 },
+      { code: '2330', name: '台積電', close: 1520.00, pct400: 89.89, diff400: 0.27, pct1000: 87.92, diff1000: 0.28, holders: 1425100, diffHolders: -13100, growthWeeks: 4, mcapRank: 1 },
+      { code: '2382', name: '廣達', close: 382.50, pct400: 76.42, diff400: 1.84, pct1000: 71.15, diff1000: 1.62, holders: 215420, diffHolders: -4820, growthWeeks: 5, mcapRank: 7 },
+      { code: '3017', name: '奇鋐', close: 845.00, pct400: 61.20, diff400: 1.45, pct1000: 52.80, diff1000: 1.12, holders: 62140, diffHolders: -1950, growthWeeks: 3, mcapRank: 38 },
+      { code: '2454', name: '聯發科', close: 1680.00, pct400: 79.10, diff400: 0.92, pct1000: 74.30, diff1000: 0.85, holders: 189320, diffHolders: -2310, growthWeeks: 2, mcapRank: 3 },
+      { code: '3231', name: '緯創', close: 142.00, pct400: 58.35, diff400: 0.78, pct1000: 51.90, diff1000: 0.64, holders: 348210, diffHolders: -5430, growthWeeks: 1, mcapRank: 29 },
+      { code: '6669', name: '緯穎', close: 2890.00, pct400: 81.20, diff400: -0.42, pct1000: 77.50, diff1000: -0.35, holders: 28410, diffHolders: 420, growthWeeks: 0, mcapRank: 22 },
+      { code: '2317', name: '鴻海', close: 238.50, pct400: 72.60, diff400: 0.55, pct1000: 68.40, diff1000: 0.49, holders: 985200, diffHolders: -8120, growthWeeks: 3, mcapRank: 2 },
     ];
 
-    // 產生擬真日/週 K 線資料
-    function generateKLineData(basePrice, count, volatility, whaleStart, whaleEnd) {
-      const dates = [];
-      const ohlc = [];
-      const vols = [];
-      const whales = [];
-      let price = basePrice;
-      const now = new Date('2026-12-29');
-
-      for (let i = count - 1; i >= 0; i--) {
-        const d = new Date(now);
-        d.setDate(d.getDate() - i);
-        const ds = `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}`;
-        dates.push(ds);
-
-        const change = (Math.random() - 0.48) * volatility;
-        const open = +(price).toFixed(2);
-        const close = +(open * (1 + change)).toFixed(2);
-        const high = +(Math.max(open, close) * (1 + Math.random() * volatility * 0.6)).toFixed(2);
-        const low = +(Math.min(open, close) * (1 - Math.random() * volatility * 0.6)).toFixed(2);
-        price = close;
-
-        ohlc.push([open, close, low, high]);
-        vols.push(Math.round(3000 + Math.random() * 8000));
-        const progress = (count - 1 - i) / (count - 1);
-        const w = +(whaleStart + (whaleEnd - whaleStart) * progress + (Math.random() - 0.5) * 0.8).toFixed(2);
-        whales.push(w);
-      }
-      return { dates, ohlc, vols, whales };
-    }
-
-    function calcMA(dayCount, ohlc) {
-      const result = [];
-      for (let i = 0; i < ohlc.length; i++) {
-        if (i < dayCount - 1) { result.push('-'); continue; }
-        let sum = 0;
-        for (let j = 0; j < dayCount; j++) {
-          sum += ohlc[i - j][1]; // close
-        }
-        result.push(+(sum / dayCount).toFixed(2));
-      }
-      return result;
-    }
-
-    // 計算價量累計 (Volume Profile)
-    function calcVolumeProfile(ohlc, vols, bins = 12) {
-      let minP = Infinity, maxP = -Infinity;
-      ohlc.forEach(k => {
-        if (k[2] < minP) minP = k[2];
-        if (k[3] > maxP) maxP = k[3];
-      });
-      const step = (maxP - minP) / bins || 1;
-      const profile = new Array(bins).fill(0);
-      ohlc.forEach((k, idx) => {
-        const mid = (k[0] + k[1] + k[2] + k[3]) / 4;
-        const binIdx = Math.min(bins - 1, Math.max(0, Math.floor((mid - minP) / step)));
-        profile[binIdx] += vols[idx];
-      });
-      const labels = profile.map((_, i) => +(minP + step * (i + 0.5)).toFixed(1));
-      return { labels, profile };
-    }
-
-    // =========================================================
-    // 2. 圖表實例與狀態管理
-    // =========================================================
-    let currentSymbol = '3653';
-    let currentHolderMode = '400';
-    let xqDailyChart = null;
-    let xqWeeklyChart = null;
-    let holdersChart = null;
-
-    function showToast(msg) {
-      const box = document.getElementById('toastBox');
-      document.getElementById('toastMsg').textContent = msg;
-      box.classList.remove('hidden');
-      setTimeout(() => box.classList.add('hidden'), 3500);
-    }
-
-    function getSymbolMeta(sym) {
-      if (sym === 'TAIEX') return { title: '加權指數 (TSE)', base: 38774, vol: 0.015, change: '+124.50', up: true, wStart: 62, wEnd: 64 };
-      if (sym === 'TXF') return { title: '台指期近月 (TXF)', base: 38810, vol: 0.017, change: '+148', up: true, wStart: 58, wEnd: 61 };
-      if (sym === '2330') return { title: '2330 台積電', base: 1495, vol: 0.022, change: '+25.00', up: true, wStart: 88.5, wEnd: 89.89 };
-      return { title: '3653 健策', base: 4925, vol: 0.032, change: '+195.00', up: true, wStart: 68.1, wEnd: 68.95 };
-    }
-
-    function buildXQOption(data, showVP, thresholdLabel) {
-      const ma5 = calcMA(5, data.ohlc);
-      const ma10 = calcMA(10, data.ohlc);
-      const ma20 = calcMA(20, data.ohlc);
-      const vp = calcVolumeProfile(data.ohlc, data.vols, 10);
-      const maxVol = Math.max(...vp.profile);
-
-      const series = [
-        {
-          name: 'K線',
-          type: 'candlestick',
-          data: data.ohlc,
-          xAxisIndex: 0,
-          yAxisIndex: 0,
-          itemStyle: {
-            color: '#ef4444',
-            color0: '#22c55e',
-            borderColor: '#ef4444',
-            borderColor0: '#22c55e'
-          }
-        },
-        { name: 'SMA5', type: 'line', data: ma5, smooth: true, showSymbol: false, lineStyle: { width: 1.5, color: '#facc15' }, xAxisIndex: 0, yAxisIndex: 0 },
-        { name: 'SMA10', type: 'line', data: ma10, smooth: true, showSymbol: false, lineStyle: { width: 1.5, color: '#38bdf8' }, xAxisIndex: 0, yAxisIndex: 0 },
-        { name: 'SMA20', type: 'line', data: ma20, smooth: true, showSymbol: false, lineStyle: { width: 2, color: '#ef4444' }, xAxisIndex: 0, yAxisIndex: 0 },
-        {
-          name: '成交量',
-          type: 'bar',
-          xAxisIndex: 1,
-          yAxisIndex: 1,
-          data: data.vols.map((v, i) => ({
-            value: v,
-            itemStyle: { color: data.ohlc[i][1] >= data.ohlc[i][0] ? 'rgba(239,68,68,0.8)' : 'rgba(34,197,94,0.8)' }
-          }))
-        },
-        {
-          name: `大戶持股(${thresholdLabel})`,
-          type: 'line',
-          xAxisIndex: 2,
-          yAxisIndex: 2,
-          data: data.whales,
-          showSymbol: false,
-          lineStyle: { color: '#f59e0b', width: 2 },
-          areaStyle: { color: 'rgba(245, 158, 11, 0.12)' }
-        }
-      ];
-
-      if (showVP) {
-        series.push({
-          name: '價量累計',
-          type: 'bar',
-          xAxisIndex: 3,
-          yAxisIndex: 3,
-          data: vp.profile.map(v => ({
-            value: v,
-            itemStyle: {
-              color: v === maxVol ? 'rgba(217, 119, 6, 0.35)' : 'rgba(180, 140, 40, 0.18)',
-              borderColor: v === maxVol ? 'rgba(245, 158, 11, 0.5)' : 'transparent',
-              borderWidth: 1
-            }
-          })),
-          barWidth: '85%',
-          z: 0,
-          silent: true
-        });
-      }
-
-      return {
-        backgroundColor: '#0b0e14',
-        tooltip: {
-          trigger: 'axis',
-          axisPointer: { type: 'cross' },
-          backgroundColor: 'rgba(19, 23, 34, 0.95)',
-          borderColor: '#334155',
-          textStyle: { color: '#e2e8f0', fontSize: 12 }
-        },
-        axisPointer: { link: [{ xAxisIndex: [0, 1, 2] }] },
-        grid: [
-          { left: '8%', right: '8%', top: '6%', height: '50%' },
-          { left: '8%', right: '8%', top: '61%', height: '14%' },
-          { left: '8%', right: '8%', top: '80%', height: '13%' },
-          { left: '8%', right: '8%', top: '6%', height: '50%' } // VP 疊加層
-        ],
-        xAxis: [
-          { type: 'category', data: data.dates, boundaryGap: true, axisLine: { lineStyle: { color: '#2a2e39' } }, axisLabel: { show: false } },
-          { type: 'category', gridIndex: 1, data: data.dates, axisLabel: { show: false }, axisLine: { lineStyle: { color: '#2a2e39' } } },
-          { type: 'category', gridIndex: 2, data: data.dates, axisLabel: { color: '#94a3b8', fontSize: 10 }, axisLine: { lineStyle: { color: '#2a2e39' } } },
-          { type: 'value', gridIndex: 3, show: false, max: maxVol * 2.4 } // 讓量價分布靠左半邊顯示
-        ],
-        yAxis: [
-          { scale: true, position: 'right', splitLine: { lineStyle: { color: '#1e2433' } }, axisLabel: { color: '#cbd5e1', fontSize: 10 } },
-          { scale: true, gridIndex: 1, position: 'right', splitNumber: 2, splitLine: { lineStyle: { color: '#1e2433' } }, axisLabel: { color: '#94a3b8', fontSize: 10 } },
-          { scale: true, gridIndex: 2, position: 'right', splitNumber: 2, splitLine: { lineStyle: { color: '#1e2433' } }, axisLabel: { color: '#f59e0b', fontSize: 10, formatter: '{value}%' } },
-          { type: 'category', gridIndex: 3, data: vp.labels, show: false }
-        ],
-        series
-      };
+    // 進階篩選狀態
+    const rankFilters = {
+      mode: '400',         // '400' | '1000'
+      consecutive: 'yes',  // 'yes' | 'no'
+      growthWeeks: 1,      // 0 ~ 12
+      compareWeek: 1,      // 1 ~ 11
+      growthRate: '0.1',   // 'all' | '-3' | ... | '0.1' | '1' | '2' | '3'
+      maxPrice: 30000,     // 500 | 1000 | 5000 | 30000
+      mcap: '1-3000',      // '1-3000' | '1-400' | ...
+      displayMode: 'both'  // 'both' | 'total' | 'diff'
+    };
     }
 
     function renderXQCharts() {
@@ -664,10 +616,38 @@ print("官方資料已全數更新完成！")</pre>
     function renderRankingTab() {
       const q = document.getElementById('rankSearch').value.trim().toLowerCase();
       const sortKey = document.getElementById('rankSort').value;
+      const is1000 = rankFilters.mode === '1000';
+      const diffKey = is1000 ? 'diff1000' : 'diff400';
+
+      // 解析市值排名區間
+      const [mMin, mMax] = rankFilters.mcap.split('-').map(Number);
 
       const list = RANKING_DATA
-        .filter(item => item.code.includes(q) || item.name.toLowerCase().includes(q))
+        .filter(item => {
+          // 關鍵字
+          if (q && !(item.code.includes(q) || item.name.toLowerCase().includes(q))) return false;
+          // 目前股價 ≦ (500 / 1000 / 5000 / 30000)
+          if (item.close > rankFilters.maxPrice) return false;
+          // 市值排名
+          if (item.mcapRank < mMin || item.mcapRank > mMax) return false;
+          // 連續成長
+          if (rankFilters.consecutive === 'yes' && item.growthWeeks < 1) return false;
+          // 成長週數 ≧
+          if (item.growthWeeks < rankFilters.growthWeeks) return false;
+          // 成長率差異
+          if (rankFilters.growthRate !== 'all') {
+            const th = Number(rankFilters.growthRate);
+            const val = item[diffKey];
+            if (th < 0 ? val > th : val < th) return false;
+          }
+          return true;
+        })
         .sort((a, b) => sortKey === 'diffHolders' ? a.diffHolders - b.diffHolders : b[sortKey] - a[sortKey]);
+
+      const countEl = document.getElementById('rankResultCount');
+      if (countEl) {
+        countEl.textContent = `符合條件：共 ${list.length} 檔（股價 ≦ ${rankFilters.maxPrice} 元、市值排名 ${rankFilters.mcap}、比較前 ${rankFilters.compareWeek} 週）`;
+      }
 
       const fmtDiff = (v, suffix = '') => {
         if (v > 0) return `<span class="text-twUp">+${v}${suffix}</span>`;
@@ -675,19 +655,24 @@ print("官方資料已全數更新完成！")</pre>
         return `<span class="text-slate-400">0${suffix}</span>`;
       };
 
-      document.getElementById('rankingTableBody').innerHTML = list.map((item, idx) => `
-        <tr class="hover:bg-[#1a2030] transition-colors cursor-pointer" onclick="selectStockFromRank('${item.code}')">
-          <td class="px-3 py-2.5 text-center text-slate-400 font-semibold">${idx + 1}</td>
-          <td class="px-3 py-2.5 text-left font-bold text-white">${item.code} ${item.name}</td>
-          <td class="px-3 py-2.5 text-slate-200">${item.close.toFixed(2)}</td>
-          <td class="px-3 py-2.5 text-slate-200">${item.pct400.toFixed(2)}%</td>
-          <td class="px-3 py-2.5 font-semibold">${fmtDiff(item.diff400, '%')}</td>
-          <td class="px-3 py-2.5 text-slate-200">${item.pct1000.toFixed(2)}%</td>
-          <td class="px-3 py-2.5 font-semibold">${fmtDiff(item.diff1000, '%')}</td>
-          <td class="px-3 py-2.5 text-slate-300">${item.holders.toLocaleString()}</td>
-          <td class="px-3 py-2.5">${fmtDiff(item.diffHolders)}</td>
-        </tr>
-      `).join('');
+      const showTotal = rankFilters.displayMode === 'both' || rankFilters.displayMode === 'total';
+      const showDiff = rankFilters.displayMode === 'both' || rankFilters.displayMode === 'diff';
+
+      document.getElementById('rankingTableBody').innerHTML = list.length
+        ? list.map((item, idx) => `
+          <tr class="hover:bg-[#1a2030] transition-colors cursor-pointer" onclick="selectStockFromRank('${item.code}')">
+            <td class="px-3 py-2.5 text-center text-slate-400 font-semibold">${idx + 1}</td>
+            <td class="px-3 py-2.5 text-left font-bold text-white">${item.code} ${item.name}</td>
+            <td class="px-3 py-2.5 text-slate-200">${item.close.toFixed(2)}</td>
+            <td class="px-3 py-2.5 text-slate-200">${showTotal ? item.pct400.toFixed(2) + '%' : '--'}</td>
+            <td class="px-3 py-2.5 font-semibold">${showDiff ? fmtDiff(item.diff400, '%') : '--'}</td>
+            <td class="px-3 py-2.5 text-slate-200">${showTotal ? item.pct1000.toFixed(2) + '%' : '--'}</td>
+            <td class="px-3 py-2.5 font-semibold">${showDiff ? fmtDiff(item.diff1000, '%') : '--'}</td>
+            <td class="px-3 py-2.5 text-slate-300">${item.holders.toLocaleString()}</td>
+            <td class="px-3 py-2.5">${fmtDiff(item.diffHolders)}</td>
+          </tr>
+        `).join('')
+        : `<tr><td colspan="9" class="px-4 py-8 text-center text-slate-400">目前篩選條件下無符合股票，請放寬股價或成長率條件。</td></tr>`;
     }
 
     function selectStockFromRank(code) {
@@ -755,25 +740,41 @@ print("官方資料已全數更新完成！")</pre>
     document.getElementById('rankSearch').addEventListener('input', renderRankingTab);
     document.getElementById('rankSort').addEventListener('change', renderRankingTab);
 
-    // 解析匯入的 TDCC CSV
-    document.getElementById('csvFileInput').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (evt) => {
-        try {
-          const text = evt.target.result;
-          const lines = text.split(/\r?\n/).filter(l => l.trim().length > 0);
-          const count = Math.max(0, lines.length - 1);
-          document.getElementById('importStatus').innerHTML = `
-            <span class="text-emerald-400 font-bold">匯入成功！</span> 已於本機讀取檔案 <b>${file.name}</b>，共解析 <b>${count.toLocaleString()}</b> 筆集保分級資料列。
-          `;
-          showToast(`成功匯入官方 CSV（共 ${count.toLocaleString()} 筆）`);
-        } catch (err) {
-          showToast('CSV 解析失敗，請確認檔案格式是否為 TDCC 官方格式。');
-        }
-      };
-      reader.readAsText(file, 'utf-8');
+    // 進階篩選：大股東門檻 (>400 / >1000)
+    document.querySelectorAll('.rank-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        rankFilters.mode = btn.dataset.rankMode;
+        document.querySelectorAll('.rank-mode-btn').forEach(b => {
+          const active = b.dataset.rankMode === rankFilters.mode;
+          b.className = active
+            ? 'rank-mode-btn px-3 sm:px-4 py-1.5 rounded-t-lg text-xs sm:text-sm font-bold border border-amber-500/50 bg-amber-500/20 text-amber-400'
+            : 'rank-mode-btn px-3 sm:px-4 py-1.5 rounded-t-lg text-xs sm:text-sm font-bold border border-[#2a2e39] bg-[#0b0e14] text-slate-400 hover:text-white';
+        });
+        renderRankingTab();
+      });
+    });
+
+    // 進階篩選：各群組按鈕點擊
+    document.querySelectorAll('[data-filter-group]').forEach(group => {
+      const key = group.dataset.filterGroup;
+      group.querySelectorAll('.f-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const raw = btn.dataset.val;
+          rankFilters[key] = (key === 'growthWeeks' || key === 'compareWeek' || key === 'maxPrice') ? Number(raw) : raw;
+          group.querySelectorAll('.f-btn').forEach(b => {
+            const active = b === btn;
+            b.className = active
+              ? 'f-btn px-2.5 sm:px-3 py-1 rounded border border-amber-500/50 bg-amber-500/20 text-amber-400 font-semibold'
+              : 'f-btn px-2.5 sm:px-3 py-1 rounded border border-[#2a2e39] bg-[#0b0e14] text-slate-300 hover:border-slate-500';
+          });
+          renderRankingTab();
+        });
+      });
+    });
+
+    document.getElementById('rankQueryBtn').addEventListener('click', () => {
+      renderRankingTab();
+      showToast('已套用股權篩選條件並更新排行');
     });
 
     // 複製 Python 腳本 (相容 iFrame)
