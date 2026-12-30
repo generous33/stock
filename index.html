@@ -510,6 +510,102 @@ print("官方資料已全數更新完成！")</pre>
       mcap: '1-3000',      // '1-3000' | '1-400' | ...
       displayMode: 'both'  // 'both' | 'total' | 'diff'
     };
+
+    // 全域狀態與圖表實例
+    let currentSymbol = '3653';
+    let currentHolderMode = '400';
+    let xqDailyChart = null;
+    let xqWeeklyChart = null;
+    let holdersChart = null;
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      const msgEl = document.getElementById('toastMsg');
+      if (!box || !msgEl) return;
+      msgEl.textContent = msg;
+      box.classList.remove('hidden');
+      setTimeout(() => box.classList.add('hidden'), 2500);
+    }
+
+    function getSymbolMeta(code) {
+      const map = {
+        '3653': { title: '3653 健策', base: 4925, vol: 1200, change: '195', wStart: 65, wEnd: 69 },
+        'TAIEX': { title: '加權指數 (TSE)', base: 38774, vol: 5400, change: '125', wStart: 70, wEnd: 74 },
+        'TXF': { title: '台指期近月 (TXF)', base: 38820, vol: 82000, change: '140', wStart: 70, wEnd: 75 },
+        '2330': { title: '2330 台積電', base: 1520, vol: 32000, change: '25', wStart: 88, wEnd: 90 }
+      };
+      return map[code] || map['3653'];
+    }
+
+    function calcMA(dayCount, ohlc) {
+      const result = [];
+      for (let i = 0; i < ohlc.length; i++) {
+        if (i < dayCount - 1) {
+          result.push('-');
+          continue;
+        }
+        let sum = 0;
+        for (let j = 0; j < dayCount; j++) sum += ohlc[i - j][1];
+        result.push((sum / dayCount).toFixed(2));
+      }
+      return result;
+    }
+
+    function generateKLineData(basePrice, count, baseVol, wStart, wEnd) {
+      const dates = [], ohlc = [], volumes = [], whales = [];
+      let p = basePrice * 0.9;
+      const now = new Date();
+      for (let i = count; i > 0; i--) {
+        const d = new Date(now);
+        d.setDate(now.getDate() - i);
+        dates.push(d.toISOString().slice(0, 10));
+        const open = p;
+        const close = open * (1 + (Math.random() - 0.48) * 0.04);
+        const low = Math.min(open, close) * (1 - Math.random() * 0.015);
+        const high = Math.max(open, close) * (1 + Math.random() * 0.015);
+        ohlc.push([+open.toFixed(2), +close.toFixed(2), +low.toFixed(2), +high.toFixed(2)]);
+        volumes.push(Math.round(baseVol * (0.6 + Math.random() * 0.9)));
+        whales.push(+(wStart + ((wEnd - wStart) * (count - i) / count) + (Math.random() - 0.5) * 0.4).toFixed(2));
+        p = close;
+      }
+      return { dates, ohlc, volumes, whales };
+    }
+
+    function buildXQOption(data, showVP, thLabel) {
+      const ma5 = calcMA(5, data.ohlc);
+      const ma10 = calcMA(10, data.ohlc);
+      const ma20 = calcMA(20, data.ohlc);
+      return {
+        backgroundColor: '#131722',
+        tooltip: { trigger: 'axis', axisPointer: { type: 'cross' }, backgroundColor: 'rgba(11,14,20,0.95)', borderColor: '#334155', textStyle: { color: '#e2e8f0' } },
+        axisPointer: { link: [{ xAxisIndex: 'all' }] },
+        grid: [
+          { left: '8%', right: '10%', top: '8%', height: '48%' },
+          { left: '8%', right: '10%', top: '62%', height: '14%' },
+          { left: '8%', right: '10%', top: '80%', height: '13%' }
+        ],
+        xAxis: [
+          { type: 'category', data: data.dates, axisLine: { lineStyle: { color: '#2a2e39' } }, axisLabel: { show: false } },
+          { type: 'category', gridIndex: 1, data: data.dates, axisLine: { lineStyle: { color: '#2a2e39' } }, axisLabel: { show: false } },
+          { type: 'category', gridIndex: 2, data: data.dates, axisLine: { lineStyle: { color: '#2a2e39' } }, axisLabel: { color: '#94a3b8', fontSize: 10 } }
+        ],
+        yAxis: [
+          { scale: true, position: 'right', splitLine: { lineStyle: { color: '#1e2433' } }, axisLabel: { color: '#94a3b8', fontSize: 10 } },
+          { scale: true, gridIndex: 1, position: 'right', splitLine: { show: false }, axisLabel: { color: '#94a3b8', fontSize: 9 } },
+          { scale: true, gridIndex: 2, position: 'right', splitLine: { show: false }, axisLabel: { color: '#f59e0b', fontSize: 9, formatter: '{value}%' } }
+        ],
+        series: [
+          { name: 'K線', type: 'candlestick', data: data.ohlc, itemStyle: { color: '#ef4444', color0: '#22c55e', borderColor: '#ef4444', borderColor0: '#22c55e' } },
+          { name: 'MA5', type: 'line', data: ma5, smooth: true, showSymbol: false, lineStyle: { width: 1.5, color: '#eab308' } },
+          { name: 'MA10', type: 'line', data: ma10, smooth: true, showSymbol: false, lineStyle: { width: 1.5, color: '#38bdf8' } },
+          { name: 'MA20', type: 'line', data: ma20, smooth: true, showSymbol: false, lineStyle: { width: 1.8, color: '#f43f5e' } },
+          {
+            name: '成交量', type: 'bar', xAxisIndex: 1, yAxisIndex: 1,
+            data: data.volumes.map((v, i) => ({ value: v, itemStyle: { color: data.ohlc[i][1] >= data.ohlc[i][0] ? '#ef4444' : '#22c55e' } }))
+          },
+          { name: `大戶持股(${thLabel})`, type: 'line', xAxisIndex: 2, yAxisIndex: 2, data: data.whales, smooth: true, showSymbol: false, lineStyle: { width: 2, color: '#f59e0b' } }
+        ]
+      };
     }
 
     function renderXQCharts() {
